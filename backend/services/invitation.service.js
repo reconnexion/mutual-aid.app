@@ -36,6 +36,7 @@ const shareHandler = (type, kind) => ({
         await ctx.call('pod-notifications.send', {
           template: {
             title: TITLES[kind],
+            content: '{{{activity.object.pair:label}}}',
             actions: [
               {
                 caption: { en: 'View', fr: 'Voir' },

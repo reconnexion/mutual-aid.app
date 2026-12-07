@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Button, Drawer, Input, Result, Spin, Typography } from 'antd';
 import { ArrowLeftOutlined, EditOutlined, InfoCircleOutlined, SendOutlined, ShareAltOutlined } from '@ant-design/icons';
 import { useGetIdentity, useOne, useTranslate } from '@refinedev/core';
@@ -12,7 +12,6 @@ import useActorProfile from '../hooks/useActorProfile';
 import useComments from '../hooks/useComments';
 import useIsMobile from '../hooks/useIsMobile';
 import { useComposer } from '../context/ComposerContext';
-import { useMobileNav } from '../context/MobileNavContext';
 import { HEADER_HEIGHT } from '../config/layout';
 import type { AnnonceKind, AnnonceRecord, Identity } from '../types';
 
@@ -26,15 +25,7 @@ const AnnonceShowPage = () => {
   const [showPosterPanel, setShowPosterPanel] = useState(false);
   const { data: identity } = useGetIdentity<Identity>();
   const { openComposer } = useComposer();
-  const { showContent } = useMobileNav();
   const isMobile = useIsMobile();
-
-  // Reaching this page directly (e.g. a link shared outside the app) should show content rather
-  // than the mobile categories home — see `MobileNavContext`.
-  useEffect(() => {
-    showContent();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   const { result: annonce, query } = useOne<AnnonceRecord>({
     resource: kind,

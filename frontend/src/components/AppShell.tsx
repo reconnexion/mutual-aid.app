@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Button, Layout, Typography } from 'antd';
 import { HeartFilled, PlusOutlined } from '@ant-design/icons';
 import { useGetIdentity, useTranslate } from '@refinedev/core';
-import { useNavigate, useSearchParams } from 'react-router';
+import { useLocation, useNavigate, useSearchParams } from 'react-router';
 import { AntdBackgroundChecks } from '@activitypods/refine-providers/antd-background-checks';
 
 import AnnonceComposer from './AnnonceComposer';
@@ -32,11 +32,13 @@ const AppShell = ({ children }: { children: ReactNode }) => {
   const translate = useTranslate();
   const { data: identity } = useGetIdentity<Identity>();
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams] = useSearchParams();
   const [composerRequest, setComposerRequest] = useState<ComposerRequest | null>(null);
   const isMobile = useIsMobile();
   // Mobile only: which of the two panes is showing right now (desktop always shows both).
-  const [mobileShowContent, setMobileShowContent] = useState(false);
+  // Pages aren't rendered while the categories show, so a direct link must start on the content.
+  const [mobileShowContent, setMobileShowContent] = useState(() => location.pathname !== '/annonces' || searchParams.has('filter'));
   const { items } = useAnnonces();
   // `listeningTo` is empty until the actor document is loaded; the checks re-run once it is.
   const { data: ownActor } = useOwnActor();
@@ -145,7 +147,7 @@ const AppShell = ({ children }: { children: ReactNode }) => {
     <AntdBackgroundChecks authProvider={authProvider} listeningTo={listeningTo}>
       <ComposerContext.Provider value={{ openComposer }}>
         <MobileNavContext.Provider
-          value={{ showContent: () => setMobileShowContent(true), showSidebar: () => setMobileShowContent(false) }}
+          value={{ showSidebar: () => setMobileShowContent(false) }}
         >
           <Layout style={{ minHeight: '100vh' }}>
             {isMobile ? (
