@@ -1,0 +1,47 @@
+{
+  "$schema": "./node_modules/@activitypods/app-manifest/schema.json",
+  "name": "L'Entraide",
+  "description": {
+    "fr": "Petites annonces d'entraide entre voisins, partagées en confiance",
+    "en": "Classified ads to support each other within a trusted network"
+  },
+  "thumbnail": "logo192.png",
+  "supportedLocales": ["fr", "en"],
+  "accessNeeds": {
+    "@user": {
+      "required": [
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/maid/Offer",
+          "accessMode": ["acl:Read", "acl:Write", "acl:Control"]
+        },
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/maid/Request",
+          "accessMode": ["acl:Read", "acl:Write", "acl:Control"]
+        },
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/maid/Announcement",
+          "accessMode": ["acl:Read", "acl:Write", "acl:Control"]
+        },
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/as/Profile",
+          "accessMode": ["acl:Read"]
+        },
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/File",
+          "accessMode": ["acl:Read", "acl:Write"]
+        },
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/vcard/Location",
+          "accessMode": ["acl:Read", "acl:Write", "acl:Control"]
+        },
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/as/Note",
+          "accessMode": ["acl:Read", "acl:Write"]
+        },
+        "apods:ReadInbox",
+        "apods:ReadOutbox",
+        "apods:PostOutbox"
+      ]
+    }
+  }
+}

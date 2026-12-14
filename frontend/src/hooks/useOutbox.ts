@@ -3,10 +3,9 @@ import { fetchJson } from '@activitypods/refine-providers/utils';
 
 import { authProvider } from '../providers';
 import useOwnActor from './useOwnActor';
-import { JSONLD_CONTEXT_URL } from '../config/env';
+import { JSON_CONTEXT } from '../config/jsonld';
 
 const AS2_CONTEXT = ['https://www.w3.org/ns/activitystreams'];
-const DEFAULT_CONTEXT = [...AS2_CONTEXT, JSONLD_CONTEXT_URL];
 
 /** The Pod's own `setRightsHandler` grants read access matching an activity's `to`/`cc` the
  *  moment it's posted through the creator's own outbox session — including public read when
@@ -26,7 +25,7 @@ const useOutbox = () => {
   const outboxUri = ownActor?.outbox;
 
   const post = useCallback(
-    async (activity: Record<string, any>, context: string[] = DEFAULT_CONTEXT) => {
+    async (activity: Record<string, any>, context: any[] = JSON_CONTEXT) => {
       if (!outboxUri) throw new Error('Cannot post to outbox before the user identity is loaded');
       const { headers } = await fetchJson(
         outboxUri,

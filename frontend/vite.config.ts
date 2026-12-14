@@ -1,23 +1,36 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import { appManifest } from '@activitypods/app-manifest/vite';
 
-// https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd());
+  const env = loadEnv(mode, '..', '');
+
+  // The name and description of the manifest, unless the deployment gives others (e.g. "Mutual Aid")
+  const manifest = JSON.parse(readFileSync(new URL('app-manifest.json', import.meta.url), 'utf8'));
+  const lang = env.VITE_APP_LANG || 'fr';
+  process.env.VITE_APP_NAME = env.VITE_APP_NAME || manifest.name;
+  process.env.VITE_APP_DESCRIPTION = env.VITE_APP_DESCRIPTION || manifest.description[lang];
+
   return {
-    plugins: [react()],
+    envDir: '..',
+    // The client ID is served by the backend, so it must use its URL
+    plugins: [react(), appManifest({ origin: env.PUBLIC_URL || 'http://localhost:4000' })],
     resolve: {
-      // Without this, a `yarn link`ed @activitypods/refine-providers resolves react/antd/etc.
-      // from its own node_modules instead of this app's, duplicating them in the bundle.
-      dedupe: ['react', 'react-dom', 'antd', '@ant-design/icons', '@refinedev/core', '@refinedev/react-router', 'react-router']
+      // Without this, a linked package resolves react/antd/etc. from its own node_modules, duplicating them in the bundle
+      dedupe: [
+        'react',
+        'react-dom',
+        'antd',
+        '@ant-design/icons',
+        '@refinedev/core',
+        '@refinedev/react-router',
+        'react-router'
+      ]
     },
     server: {
-      host: true,
-      port: parseInt(env.VITE_PORT || '4003')
-    },
-    preview: {
-      port: parseInt(env.VITE_PORT || '4003')
-    },
-    base: '/'
+      port: Number(env.VITE_PORT || 5173),
+      strictPort: true
+    }
   };
 });

@@ -1,0 +1,26 @@
+/** Context of what is posted to the Pods and of what is read from them. The term definitions are
+ *  those the SemApps backend of the previous versions published. */
+export const JSON_CONTEXT = [
+  'https://www.w3.org/ns/activitystreams',
+  {
+    maid: 'https://mutual-aid.app/ns/core#',
+    pair: 'http://virtual-assembly.org/ontologies/pair#',
+    vcard: 'http://www.w3.org/2006/vcard/ns#',
+    dc: 'http://purl.org/dc/terms/',
+    apods: 'http://activitypods.org/ns/core#',
+    interop: 'http://www.w3.org/ns/solid/interop#',
+    xsd: 'http://www.w3.org/2001/XMLSchema#',
+    'maid:offerOfResourceType': { '@type': '@id' },
+    'maid:requestOfResourceType': { '@type': '@id' },
+    'maid:expirationDate': { '@type': 'xsd:dateTime' },
+    'pair:hasType': { '@type': '@id' },
+    'pair:depictedBy': { '@type': '@id' },
+    'dc:creator': { '@type': '@id' },
+    'dc:created': { '@type': 'xsd:dateTime' },
+    'vcard:hasGeo': { '@type': '@id' },
+    'vcard:hasAddress': { '@type': '@id' },
+    'vcard:photo': { '@type': '@id' },
+    'apods:announcers': { '@type': '@id' },
+    'apods:announces': { '@type': '@id' }
+  }
+];
