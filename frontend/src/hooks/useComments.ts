@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { App } from 'antd';
 import { useGetIdentity, useTranslate } from '@refinedev/core';
+import { useOutbox } from '@activitypods/refine-hooks';
 
 import useActivityCollection from './useActivityCollection';
-import useOutbox, { AS_PUBLIC } from './useOutbox';
 import { retryRefresh } from '../utils/retry';
+import { AS_PUBLIC, JSON_CONTEXT } from '../config/jsonld';
 import { collectionUriOf } from '../utils/collections';
 import type { AnnonceKind, AnnonceRecord, Identity, ReplyRecord } from '../types';
 
@@ -24,7 +25,7 @@ const useComments = (annonce: AnnonceRecord, kind: AnnonceKind) => {
   const translate = useTranslate();
   const { data: identity } = useGetIdentity<Identity>();
   const { items: serverReplies, isLoading, invalidate } = useActivityCollection<ReplyRecord>(collectionUriOf(annonce, 'replies'));
-  const outbox = useOutbox();
+  const outbox = useOutbox({ jsonContext: JSON_CONTEXT });
   const [pending, setPending] = useState<PendingReply[]>([]);
 
   // The Pod only adds a comment to `as:replies` a few seconds after it was posted (it goes through

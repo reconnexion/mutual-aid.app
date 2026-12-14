@@ -19,7 +19,7 @@ const AddressAutocomplete = ({ value, onChange }: Props) => {
   const [keyword, setKeyword] = useState(value?.name ?? '');
   const [features, setFeatures] = useState<MapboxFeature[]>([]);
   const [failed, setFailed] = useState(false);
-  const throttleRef = useRef<ReturnType<typeof setTimeout>>();
+  const throttleRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
     if (!keyword || keyword === value?.name) return;

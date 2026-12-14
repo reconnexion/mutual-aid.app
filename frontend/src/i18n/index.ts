@@ -1,13 +1,17 @@
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import type { I18nProvider } from '@refinedev/core';
+import { englishMessages, frenchMessages, mergeMessages } from '@activitypods/refine-antd';
 
 import { APP_LANG } from '../config/env';
 import en from './locales/en.json';
 import fr from './locales/fr.json';
 
 i18next.use(initReactI18next).init({
-  resources: { en: { translation: en }, fr: { translation: fr } },
+  resources: {
+    en: { translation: mergeMessages(englishMessages, en) },
+    fr: { translation: mergeMessages(frenchMessages, fr) }
+  },
   lng: APP_LANG,
   fallbackLng: 'en',
   interpolation: { escapeValue: false }
@@ -19,8 +23,8 @@ i18next.use(initReactI18next).init({
  * part of Refine's `I18nProvider` contract) but nothing in this app calls it today.
  */
 export const i18nProvider: I18nProvider = {
-  // Refine calls `translate(key, options, defaultMessage)` for its own built-in strings (and so
-  // does `AntdAuthPage`) — forwarding the third argument as i18next's `defaultValue` means a key
+  // Refine calls `translate(key, options, defaultMessage)` for its own built-in strings (the
+  // ActivityPods components don't) — forwarding the third argument as i18next's `defaultValue` means a key
   // we haven't translated falls back to that English default rather than rendering the raw key.
   // Refine also uses a `translate(key, defaultMessage)` shorthand (e.g. `translate('offer.offer',
   // 'offer')` for a resource's name in notifications), where the second argument is the default

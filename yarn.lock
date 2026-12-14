@@ -18,10 +18,25 @@
   resolved "https://registry.yarnpkg.com/@activitypods/app-manifest/-/app-manifest-2.4.0-next.2.tgz#1a7d95de914e2bd68172d29ed50e924f9ff8ca5f"
   integrity sha512-PpiBHsNv8ugrI7a+sK62i5DcVJwMyWI/SoTKgkluRTElKyq3osVrDbpX1WRFBVpR//6RhqXRD5dYN1uQj41nng==
 
-"@activitypods/refine-providers@^0.2.1":
-  version "0.2.1"
-  resolved "https://registry.yarnpkg.com/@activitypods/refine-providers/-/refine-providers-0.2.1.tgz#62ebce830b3a6182edb3db6041df8b4c973897f0"
-  integrity sha512-9rnDapyIujrgkNZuT4+kDzE035qfdVz2bG84RVNFRcc0lLac3MiAUF7VCDQGzPYuL5EsLMdSEvYB/SeG5fsamA==
+"@activitypods/refine-antd@2.4.0-next.2":
+  version "2.4.0-next.2"
+  resolved "https://registry.yarnpkg.com/@activitypods/refine-antd/-/refine-antd-2.4.0-next.2.tgz#3ee87ddf55549fb18b0ea75e6f23e36b573652c9"
+  integrity sha512-MFITIesnb0rSdJSbBIAlZdgMMEaHyDlHy7v1Vpp4wdrCTyju/svelc1DtrXdzxlgt1hmuNKMhwtsS79UxhGE9Q==
+  dependencies:
+    "@activitypods/refine-hooks" "2.4.0-next.2"
+    "@activitypods/refine-providers" "2.4.0-next.2"
+
+"@activitypods/refine-hooks@2.4.0-next.2":
+  version "2.4.0-next.2"
+  resolved "https://registry.yarnpkg.com/@activitypods/refine-hooks/-/refine-hooks-2.4.0-next.2.tgz#39d089471ac57d2757e2b031643dfb1933dc9f61"
+  integrity sha512-wGxMAIckFajqeENwTL7TWf8se3hOaox9zDwKYfcaswvwakNNFQiruir89cyI7Qw3/ErTrpMIRxJP1SYSMYeEtw==
+  dependencies:
+    "@activitypods/refine-providers" "2.4.0-next.2"
+
+"@activitypods/refine-providers@2.4.0-next.2":
+  version "2.4.0-next.2"
+  resolved "https://registry.yarnpkg.com/@activitypods/refine-providers/-/refine-providers-2.4.0-next.2.tgz#9f37d1f69e6dc26633dd41fcdb1b36fea248e710"
+  integrity sha512-VT4ItehHnXbB6K1foCJaOmmoDVBVJr8o7OxyHsBhqZge7e6P0PlBGgeW5OTv9Zq0Y+i/PD+bNQRpdWEyksc9sQ==
   dependencies:
     http-link-header "^1.1.3"
     jsonld "^8.0.0"
@@ -139,6 +154,11 @@
     json2mq "^0.2.0"
     resize-observer-polyfill "^1.5.1"
     throttle-debounce "^5.0.0"
+
+"@ant-design/v5-patch-for-react-19@^1.0.3":
+  version "1.0.3"
+  resolved "https://registry.yarnpkg.com/@ant-design/v5-patch-for-react-19/-/v5-patch-for-react-19-1.0.3.tgz#6f522be2dd3440952617590bde5a1237a848a416"
+  integrity sha512-iWfZuSUl5kuhqLUw7jJXUQFMMkM7XpW7apmKzQBQHU0cpifYW4A79xIBt9YVO5IBajKpPG5UKP87Ft7Yrw1p/w==
 
 "@babel/code-frame@^7.29.17":
   version "7.29.17"
@@ -976,22 +996,16 @@
   dependencies:
     undici-types ">=7.24.0 <7.24.7"
 
-"@types/prop-types@*":
-  version "15.7.15"
-  resolved "https://registry.yarnpkg.com/@types/prop-types/-/prop-types-15.7.15.tgz#e6e5a86d602beaca71ce5163fadf5f95d70931c7"
-  integrity sha512-F6bEyamV9jKGAFBEmlQnesRPGOQqS2+Uwi0Em15xenOxHaf2hv6L8YCVn3rPdPJOiJfPiCnLIRyvwVaqMY3MIw==
+"@types/react-dom@^19.1.0":
+  version "19.3.0"
+  resolved "https://registry.yarnpkg.com/@types/react-dom/-/react-dom-19.3.0.tgz#90294a9266efd928a5266f2110d60d5dba5015d2"
+  integrity sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==
 
-"@types/react-dom@^18.2.0":
-  version "18.3.7"
-  resolved "https://registry.yarnpkg.com/@types/react-dom/-/react-dom-18.3.7.tgz#b89ddf2cd83b4feafcc4e2ea41afdfb95a0d194f"
-  integrity sha512-MEe3UeoENYVFXzoXEWsvcpg6ZvlrFNlOQ7EOsvhI3CfAXwzPfO8Qwuxd40nepsYKqyyVQnTdEfv68q91yLcKrQ==
-
-"@types/react@^18.2.0":
-  version "18.3.33"
-  resolved "https://registry.yarnpkg.com/@types/react/-/react-18.3.33.tgz#b882a5b4480989260a9b7c329c3defa04eb640b7"
-  integrity sha512-+Ytb0uX6HEePdv//VP1wwFa2HmJQRJ3avEI6afVUcnpgBDPw25+7nFJMov3sVDqBigSPz+RaPRNrAqYKeAFXDw==
+"@types/react@^19.1.0":
+  version "19.3.4"
+  resolved "https://registry.yarnpkg.com/@types/react/-/react-19.3.4.tgz#882a2b342cabbe05d451dad63be6d55bce579c2f"
+  integrity sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==
   dependencies:
-    "@types/prop-types" "*"
     csstype "^3.2.2"
 
 "@types/unist@^2", "@types/unist@^2.0.0", "@types/unist@^2.0.2", "@types/unist@^2.0.3":
@@ -2001,7 +2015,7 @@ longest-streak@^2.0.0:
   resolved "https://registry.yarnpkg.com/longest-streak/-/longest-streak-2.0.4.tgz#b8599957da5b5dab64dee3fe316fa774597d90e4"
   integrity sha512-vM6rUVCVUJJt33bnmHiZEvr7wPT78ztX7rojL+LW51bHtLh6HTjx84LA5W4+oa6aKEJA7jJu5LR6vQRBpA5DVg==
 
-loose-envify@^1.0.0, loose-envify@^1.1.0, loose-envify@^1.4.0:
+loose-envify@^1.0.0, loose-envify@^1.4.0:
   version "1.4.0"
   resolved "https://registry.yarnpkg.com/loose-envify/-/loose-envify-1.4.0.tgz#71ee51fa7be4caec1a63839f7e682d8132d30caf"
   integrity sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==
@@ -2865,13 +2879,12 @@ rdf-canonize@^3.4.0:
   dependencies:
     setimmediate "^1.0.5"
 
-react-dom@^18.2.0:
-  version "18.3.1"
-  resolved "https://registry.yarnpkg.com/react-dom/-/react-dom-18.3.1.tgz#c2265d79511b57d479b3dd3fdfa51536494c5cb4"
-  integrity sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==
+react-dom@^19.1.0:
+  version "19.3.1"
+  resolved "https://registry.yarnpkg.com/react-dom/-/react-dom-19.3.1.tgz#b384c53cfcbe9c2a5d09d863b98455de9d68afe2"
+  integrity sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==
   dependencies:
-    loose-envify "^1.1.0"
-    scheduler "^0.23.2"
+    scheduler "^0.28.0"
 
 react-i18next@^15.4.0:
   version "15.7.4"
@@ -2928,12 +2941,10 @@ react-router@^7.0.2:
     cookie "^1.0.1"
     set-cookie-parser "^2.6.0"
 
-react@^18.2.0:
-  version "18.3.1"
-  resolved "https://registry.yarnpkg.com/react/-/react-18.3.1.tgz#49ab892009c53933625bd16b2533fc754cab2891"
-  integrity sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==
-  dependencies:
-    loose-envify "^1.1.0"
+react@^19.1.0:
+  version "19.3.1"
+  resolved "https://registry.yarnpkg.com/react/-/react-19.3.1.tgz#26e9523fc36ea06be5050ebb780249a133260ad7"
+  integrity sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==
 
 recursive-watch@^1.1.4:
   version "1.1.4"
@@ -3047,12 +3058,10 @@ safe-stable-stringify@^2.4.3:
   resolved "https://registry.yarnpkg.com/safer-buffer/-/safer-buffer-2.1.2.tgz#44fa161b0187b9549dd84bb91802f9bd8385cd6a"
   integrity sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==
 
-scheduler@^0.23.2:
-  version "0.23.2"
-  resolved "https://registry.yarnpkg.com/scheduler/-/scheduler-0.23.2.tgz#414ba64a3b282892e944cf2108ecc078d115cdc3"
-  integrity sha512-UOShsPwz7NrMUqhR6t0hWjFduvOzbtv7toDH1/hIrfRNIDBnnBWd0CwJTGvTpngVlmwGCdP9/Zl/tVrDqcuYzQ==
-  dependencies:
-    loose-envify "^1.1.0"
+scheduler@^0.28.0:
+  version "0.28.0"
+  resolved "https://registry.yarnpkg.com/scheduler/-/scheduler-0.28.0.tgz#03d3ca348aeaf8b7502f64468f217b27523f9695"
+  integrity sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==
 
 scroll-into-view-if-needed@^3.1.0:
   version "3.2.1"

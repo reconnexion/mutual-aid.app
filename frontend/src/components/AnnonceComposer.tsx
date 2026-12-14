@@ -3,6 +3,7 @@ import { App, Button, Checkbox, Form, Input, InputNumber, Modal, Popconfirm, Sli
 import { CloseOutlined, DeleteOutlined, QuestionCircleOutlined } from '@ant-design/icons';
 import { useCreate, useDelete, useGetIdentity, useInvalidate, useList, useTranslate, useUpdate } from '@refinedev/core';
 import dayjs from 'dayjs';
+import { useOutbox } from '@activitypods/refine-hooks';
 
 import ChoiceCards, { type ChoiceOption } from './ChoiceCards';
 import ImageUpload from './ImageUpload';
@@ -10,11 +11,11 @@ import LocationSelect from './LocationSelect';
 import RecipientPicker from './RecipientPicker';
 import useActivityCollection from '../hooks/useActivityCollection';
 import useIsMobile from '../hooks/useIsMobile';
-import useOutbox from '../hooks/useOutbox';
 import { exchangeTypeCurie, expirationDateOf, imagesOf, resourceTypeCurie } from '../utils/ontology';
 import { exchangeTypeDef, exchangeTypesFor } from '../config/exchangeTypes';
 import { EXCHANGE_ICON, KIND_ICON, RESOURCE_TYPE_ICON } from '../config/icons';
 import { geoPoint } from '../utils/geo';
+import { JSON_CONTEXT } from '../config/jsonld';
 import type { AnnonceKind, AnnonceRecord, ExchangeType, Identity, InvitationState, LocationRecord, ResourceType } from '../types';
 
 export type ComposerMode = 'create' | 'edit' | 'share';
@@ -163,7 +164,7 @@ const AnnonceComposer = ({ open, mode, kind: initialKind, annonce, initialTitle,
   const { mutateAsync: createAnnonce } = useCreate();
   const { mutateAsync: updateAnnonce } = useUpdate();
   const { mutateAsync: deleteAnnonce } = useDelete();
-  const outbox = useOutbox();
+  const outbox = useOutbox({ jsonContext: JSON_CONTEXT });
   const invalidate = useInvalidate();
 
   const creatorUri = annonce?.['dc:creator'];

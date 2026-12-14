@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useOne } from '@refinedev/core';
-import { fetchWithSession } from '@activitypods/refine-providers/utils';
+import { fetchWithSession } from '@activitypods/refine-providers';
 
 import { authProvider } from '../providers';
 import type { ProfileRecord } from '../types';

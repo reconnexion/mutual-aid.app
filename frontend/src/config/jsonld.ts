@@ -24,3 +24,10 @@ export const JSON_CONTEXT = [
     'apods:announces': { '@type': '@id' }
   }
 ];
+
+/** The Pod's own `setRightsHandler` grants read access matching an activity's `to`/`cc` the
+ *  moment it's posted through the creator's own outbox session — including public read when
+ *  this URI is addressed. Comments/likes on an ad need this: addressing `to` with only the ad's
+ *  creator grants nothing to anyone else, which is a no-op when the creator is commenting/liking
+ *  their own ad (self-addressed). */
+export const AS_PUBLIC = 'https://www.w3.org/ns/activitystreams#Public';

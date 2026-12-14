@@ -1,17 +1,16 @@
 import { Avatar, Button, Space, Typography } from 'antd';
 import { MessageOutlined, UserOutlined } from '@ant-design/icons';
-import { useTranslate } from '@refinedev/core';
+import { useGetIdentity, useTranslate } from '@refinedev/core';
 import dayjs from 'dayjs';
 
 import useActorProfile from '../hooks/useActorProfile';
-import useOwnActor from '../hooks/useOwnActor';
 import useProfileUrl from '../hooks/useProfileUrl';
 import { formatUsername } from '../utils/formatUsername';
 import { HEADER_HEIGHT } from '../config/layout';
 import { portejunesPayUrl } from '../config/portejunes';
 import { hasTipjarValue, literalValue } from '../utils/ontology';
-import { authProvider } from '../providers';
 import G1Icon from './G1Icon';
+import type { Identity } from '../types';
 
 const { Title, Text } = Typography;
 
@@ -33,9 +32,9 @@ const PosterPanel = ({ webId, embedded = false }: Props) => {
   // Same gating as La Carte des Savoirs' MemberPanel: both sides need a wallet. The recipient
   // obviously needs one to be paid at all, and there's no point sending the connected user to
   // PorteJunes if they don't have one themselves either -- that would just be a dead end there.
-  const isSelf = webId === authProvider.getSession()?.webId;
-  const { data: ownActor } = useOwnActor();
-  const ownHasWallet = hasTipjarValue(ownActor?.['foaf:tipjar']);
+  const { data: identity } = useGetIdentity<Identity>();
+  const isSelf = webId === identity?.id;
+  const ownHasWallet = hasTipjarValue(identity?.webIdData?.['foaf:tipjar']);
   const payUrl = !isSelf && hasWallet && ownHasWallet ? portejunesPayUrl(webId) : undefined;
 
   const content = !isLoading && (

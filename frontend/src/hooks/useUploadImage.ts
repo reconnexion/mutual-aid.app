@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { fetchJson, resolveContainerUri } from '@activitypods/refine-providers/utils';
+import { fetchJson, resolveContainerUri } from '@activitypods/refine-providers';
 
 import { authProvider } from '../providers';
 import { grantPublicRead } from '../utils/grantPublicRead';

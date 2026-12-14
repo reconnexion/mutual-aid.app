@@ -1,9 +1,4 @@
-/** The identity shape returned by `@activitypods/refine-providers`'s `authProvider.getIdentity()`. */
-export type Identity = {
-  id: string;
-  name: string;
-  avatar?: string;
-};
+export type { Identity } from '@activitypods/refine-providers';
 
 /** `Offer`, `Request` and `Announcement` are distinct Pod containers (hence distinct Refine
  *  resources), but the UI treats them as one "annonce" family — this tags which one a given

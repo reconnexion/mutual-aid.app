@@ -9,8 +9,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@activitypods/refine-providers": "^0.2.1",
+    "@activitypods/refine-antd": "2.4.0-next.2",
+    "@activitypods/refine-hooks": "2.4.0-next.2",
+    "@activitypods/refine-providers": "2.4.0-next.2",
     "@ant-design/icons": "^5.5.1",
+    "@ant-design/v5-patch-for-react-19": "^1.0.3",
     "@refinedev/antd": "^6.0.3",
     "@refinedev/core": "^5.0.12",
     "@refinedev/react-router": "^2.0.4",
@@ -19,15 +22,15 @@
     "dayjs": "^1.11.13",
     "i18next": "^23.16.8",
     "markdown-to-jsx": "^7.7.17",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
     "react-i18next": "^15.4.0",
     "react-router": "^7.0.2"
   },
   "devDependencies": {
     "@activitypods/app-manifest": "2.4.0-next.2",
-    "@types/react": "^18.2.0",
-    "@types/react-dom": "^18.2.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.2.1",
     "vite": "^5.4.15"
   }

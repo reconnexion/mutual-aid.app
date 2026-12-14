@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { arrayOf, fetchWithSession } from '@activitypods/refine-providers/utils';
+import { arrayOf, fetchWithSession } from '@activitypods/refine-providers';
 
 import { authProvider } from '../providers';
 

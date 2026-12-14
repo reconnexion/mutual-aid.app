@@ -3,7 +3,7 @@ import { Button, Layout, Typography } from 'antd';
 import { HeartFilled, PlusOutlined } from '@ant-design/icons';
 import { useGetIdentity, useTranslate } from '@refinedev/core';
 import { useLocation, useNavigate, useSearchParams } from 'react-router';
-import { AntdBackgroundChecks } from '@activitypods/refine-providers/antd-background-checks';
+import { BackgroundChecks } from '@activitypods/refine-antd';
 
 import AnnonceComposer from './AnnonceComposer';
 import UserMenu from './UserMenu';
@@ -11,11 +11,9 @@ import ComposerContext, { type ComposerRequest } from '../context/ComposerContex
 import MobileNavContext from '../context/MobileNavContext';
 import useAnnonces from '../hooks/useAnnonces';
 import useIsMobile from '../hooks/useIsMobile';
-import useOwnActor from '../hooks/useOwnActor';
 import { FILTER_ROWS, matchesFilter, type FilterId } from '../config/filters';
 import { FILTER_ICON } from '../config/icons';
 import { APP_NAME, DONATION_URL } from '../config/env';
-import { authProvider } from '../providers';
 import { HEADER_HEIGHT } from '../config/layout';
 import type { Identity } from '../types';
 
@@ -23,11 +21,10 @@ const { Sider, Content } = Layout;
 const { Text } = Typography;
 
 /** Two-pane chrome around every authenticated page, wrapped — like welcometomyplace's
- *  `PageLayout` — in `AntdBackgroundChecks`, which refuses to render the app while the backend
+ *  `PageLayout` — in `BackgroundChecks`, which refuses to render the app while the backend
  *  is offline, sends the user back through the consent screen when the app's access needs
- *  changed, and checks the backend is listening to the user's inbox and outbox (it needs both:
- *  `invitation.service.js` reacts to shares/comments emitted from the outbox and received in the
- *  inbox). */
+ *  changed, and checks the backend is listening to the user's outbox (`invitation.service.ts`
+ *  notifies the shares emitted from it) and inbox. */
 const AppShell = ({ children }: { children: ReactNode }) => {
   const translate = useTranslate();
   const { data: identity } = useGetIdentity<Identity>();
@@ -40,9 +37,8 @@ const AppShell = ({ children }: { children: ReactNode }) => {
   // Pages aren't rendered while the categories show, so a direct link must start on the content.
   const [mobileShowContent, setMobileShowContent] = useState(() => location.pathname !== '/annonces' || searchParams.has('filter'));
   const { items } = useAnnonces();
-  // `listeningTo` is empty until the actor document is loaded; the checks re-run once it is.
-  const { data: ownActor } = useOwnActor();
-  const listeningTo = [ownActor?.inbox, ownActor?.outbox].filter((uri): uri is string => !!uri);
+  // `listeningTo` is empty until the identity is loaded; the checks re-run once it is.
+  const listeningTo = [identity?.webIdData?.inbox, identity?.webIdData?.outbox].filter((uri): uri is string => !!uri);
 
   const activeFilter = (searchParams.get('filter') as FilterId) || 'all';
 
@@ -144,7 +140,7 @@ const AppShell = ({ children }: { children: ReactNode }) => {
   );
 
   return (
-    <AntdBackgroundChecks authProvider={authProvider} listeningTo={listeningTo}>
+    <BackgroundChecks listeningTo={listeningTo}>
       <ComposerContext.Provider value={{ openComposer }}>
         <MobileNavContext.Provider
           value={{ showSidebar: () => setMobileShowContent(false) }}
@@ -179,7 +175,7 @@ const AppShell = ({ children }: { children: ReactNode }) => {
           </Layout>
         </MobileNavContext.Provider>
       </ComposerContext.Provider>
-    </AntdBackgroundChecks>
+    </BackgroundChecks>
   );
 };
 

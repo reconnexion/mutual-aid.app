@@ -13,20 +13,6 @@
     "logout": "Log out",
     "refresh": "Refresh"
   },
-  "pages": {
-    "login": {
-      "choosePodProvider": "Choose the Pod provider that hosts your ActivityPods account",
-      "podProvidersNotLoaded": "Unable to load the list of Pod providers",
-      "backToLogin": "Back to login"
-    }
-  },
-  "apods": {
-    "error": {
-      "app_not_listening": "The app is not listening to {{uri}}",
-      "app_offline": "The app backend is offline",
-      "app_status_unavailable": "Unable to check app status"
-    }
-  },
   "app": {
     "login": "Log in",
     "post_ad": "Post an ad",

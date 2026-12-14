@@ -13,20 +13,6 @@
     "logout": "Se déconnecter",
     "refresh": "Rafraîchir"
   },
-  "pages": {
-    "login": {
-      "choosePodProvider": "Veuillez choisir un hébergeur de porte-données dans la liste ci-dessous. Toutes les données de l'application seront enregistrées sur votre porte-donnée.",
-      "podProvidersNotLoaded": "Impossible de charger la liste des hébergeurs",
-      "backToLogin": "Retour à la connexion"
-    }
-  },
-  "apods": {
-    "error": {
-      "app_not_listening": "L'application n'écoute pas {{uri}}",
-      "app_offline": "Le serveur de l'application est hors ligne",
-      "app_status_unavailable": "Impossible de vérifier l'état de l'application"
-    }
-  },
   "app": {
     "login": "Se connecter",
     "post_ad": "Poster une petite annonce",
