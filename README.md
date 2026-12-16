@@ -4,7 +4,7 @@
 
 L'Entraide (Mutual Aid in English) is an app for classified ads that are only visible to people who are part of your trusted network. Contrary to most of sites of this kind which are very "business" oriented, the main intention of this site is to help each other. This does not prevent you from buying or selling, because for the moment we all need money to live.
 
-All data are stored directly in users Pods. See the [ActivityPods](https://github.com/activitypods/activitypods) project for more information. The backend stores no data, only its key and the users who registered the app (in `data/`). It sends notifications when an ad is shared.
+All data are stored directly in users Pods. See the [ActivityPods](https://github.com/activitypods/activitypods) project for more information. The agent stores no data, only its key and the users who registered the app (in `data/`). It sends notifications when an ad is shared.
 
 The app depends on features which are only available on the `next` branch of ActivityPods (`2.4.0-next.*` versions).
 
@@ -29,7 +29,7 @@ yarn install
 yarn run dev
 ```
 
-The app is available on http://localhost:4003. Always use this URL, not the Vite port: the backend serves the client ID (`/app.json`) and the frontend.
+The app is available on http://localhost:4003. Always use this URL, not the Vite port: the agent serves the client ID (`/app.json`) and the frontend.
 
 ## Deploy with Docker
 

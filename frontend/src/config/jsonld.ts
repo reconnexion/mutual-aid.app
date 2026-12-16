@@ -1,5 +1,5 @@
 /** Context of what is posted to the Pods and of what is read from them. The term definitions are
- *  those the SemApps backend of the previous versions published. */
+ *  those published by the SemApps server of the previous versions. */
 export const JSON_CONTEXT = [
   'https://www.w3.org/ns/activitystreams',
   {

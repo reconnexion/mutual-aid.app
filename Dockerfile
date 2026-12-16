@@ -3,7 +3,7 @@ FROM node:24-alpine
 WORKDIR /app
 
 COPY package.json yarn.lock ./
-COPY backend/package.json backend/
+COPY agent/package.json agent/
 COPY frontend/package.json frontend/
 RUN yarn install --frozen-lockfile --ignore-engines && yarn cache clean
 
@@ -25,4 +25,4 @@ ENV DATA_DIR=/data
 ENV PORT=4000
 EXPOSE 4000
 
-CMD ["node", "backend/src/index.ts"]
+CMD ["node", "agent/src/index.ts"]

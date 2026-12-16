@@ -1,9 +1,11 @@
 import type { ServiceSchema } from 'moleculer';
-import { arrayOf, PodActivitiesHandlerMixin } from '@activitypods/agent';
+import { arrayOf, compactJson, matchActivity, PodActivitiesHandlerMixin, type Fetcher } from '@activitypods/agent';
 
-// The activities are compacted with the ActivityStreams context only
-const MAID = 'https://mutual-aid.app/ns/core#';
-const PAIR_LABEL = 'http://virtual-assembly.org/ontologies/pair#label';
+// Takes precedence over the context of the Pod provider, which may not know these prefixes
+const JSON_CONTEXT = {
+  maid: 'https://mutual-aid.app/ns/core#',
+  pair: 'http://virtual-assembly.org/ontologies/pair#'
+};
 
 const TITLES = {
   offer: {
@@ -21,14 +23,22 @@ const TITLES = {
 };
 
 const getLabel = (object: any) => {
-  const label = arrayOf(object?.[PAIR_LABEL])[0];
+  const label = arrayOf(object?.['pair:label'])[0];
   return typeof label === 'string' ? label : (label?.['@value'] ?? '');
 };
 
 const shareHandler = (type: string, kind: keyof typeof TITLES) => ({
-  match: {
-    type: 'Announce',
-    object: { type: MAID + type }
+  async match(activity: any, fetcher: Fetcher) {
+    const result = await matchActivity({ type: 'Announce' }, activity, fetcher);
+    if (!result.match) return result;
+    let { object } = result.dereferencedActivity;
+    if (typeof object === 'string') object = await fetcher(object);
+    if (!object) return { match: false, dereferencedActivity: result.dereferencedActivity };
+    object = await compactJson(object, JSON_CONTEXT);
+    return {
+      match: arrayOf(object.type).includes(`maid:${type}`),
+      dereferencedActivity: { ...result.dereferencedActivity, object }
+    };
   },
   // Comments are notified by the Pod of their author, like any message (see useComments)
   async onEmit(this: any, ctx: any, activity: any) {

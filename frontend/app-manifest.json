@@ -28,7 +28,7 @@
         },
         {
           "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/File",
-          "accessMode": ["acl:Read", "acl:Write"]
+          "accessMode": ["acl:Read", "acl:Write", "acl:Control"]
         },
         {
           "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/vcard/Location",

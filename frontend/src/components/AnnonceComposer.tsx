@@ -324,7 +324,7 @@ const AnnonceComposer = ({ open, mode, kind: initialKind, annonce, initialTitle,
 
       if (annonceId) {
         // Same shapes as @activitypods/react's ShareDialog for ActivityPods 2.3 (see the pod-provider's
-        // `announcer` service). Everyone, creator or delegate, posts a plain `Announce`: the backend
+        // `announcer` service). Everyone, creator or delegate, posts a plain `Announce`: the Pod provider
         // accepts it from a non-creator only if they're in `apods:announcers`. Share rights are
         // granted by the creator with `interop:delegationAllowed`, which also grants view rights —
         // only the creator may grant this (gated by RecipientPicker's `isCreator`).

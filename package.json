@@ -2,13 +2,13 @@
   "name": "lentraide",
   "private": true,
   "workspaces": [
-    "backend",
+    "agent",
     "frontend"
   ],
   "scripts": {
-    "dev": "concurrently -k -n backend,frontend \"yarn workspace backend dev\" \"yarn workspace frontend dev\"",
+    "dev": "concurrently -k -n agent,frontend \"yarn workspace agent dev\" \"yarn workspace frontend dev\"",
     "build": "yarn workspace frontend build",
-    "start": "yarn workspace backend start"
+    "start": "yarn workspace agent start"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

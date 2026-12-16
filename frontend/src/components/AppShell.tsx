@@ -21,9 +21,9 @@ const { Sider, Content } = Layout;
 const { Text } = Typography;
 
 /** Two-pane chrome around every authenticated page, wrapped — like welcometomyplace's
- *  `PageLayout` — in `BackgroundChecks`, which refuses to render the app while the backend
+ *  `PageLayout` — in `BackgroundChecks`, which refuses to render the app while the agent
  *  is offline, sends the user back through the consent screen when the app's access needs
- *  changed, and checks the backend is listening to the user's outbox (`invitation.service.ts`
+ *  changed, and checks the agent is listening to the user's outbox (`invitation.service.ts`
  *  notifies the shares emitted from it) and inbox. */
 const AppShell = ({ children }: { children: ReactNode }) => {
   const translate = useTranslate();

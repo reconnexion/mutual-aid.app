@@ -1,7 +1,7 @@
 import type { AnnonceRecord, ExchangeType, ResourceType } from '../types';
 
 /** `maid:offerOfResourceType` / `maid:requestOfResourceType` are typed `@type: "@id"` in the
- *  backend's JSON-LD context (see `backend/services/core/core.service.js`), so a GET returns
+ *  JSON-LD context (see `config/jsonld.ts`), so a GET returns
  *  them as `{ id: "<full IRI>" }` rather than a compacted CURIE string — unlike what a freshly
  *  submitted form value looks like (`'pair:AtomBasedResource'`). This normalizes either shape
  *  back to the plain CURIE the rest of the UI expects. */
@@ -28,7 +28,7 @@ export const exchangeTypeCurie = (value: unknown): ExchangeType | undefined => {
 };
 
 /** Typed literals (e.g. `maid:expirationDate`, `@type: "xsd:dateTime"`) can come back as a plain
- *  string or, when the backend's compaction doesn't fully resolve the custom datatype, as a
+ *  string or, when the Pod provider's compaction doesn't fully resolve the custom datatype, as a
  *  `{ "@value": "...", "@type": "..." }` object — unwrap either shape to the raw string. */
 export const literalValue = (value: unknown): string | undefined => {
   if (typeof value === 'string') return value;

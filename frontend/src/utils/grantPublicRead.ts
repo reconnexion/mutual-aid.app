@@ -4,7 +4,7 @@
  *  shared with, so we grant public read explicitly, right after upload, using the uploader's own
  *  Solid session (the standard WAC ACL PATCH protocol — same one `pod-permissions.add` uses
  *  server-side, but that only works signed as the Pod owner, which a browser session already is
- *  and a backend app service isn't). Best-effort: failures here shouldn't block the upload. */
+ *  and the agent isn't). Best-effort: failures here shouldn't block the upload. */
 export const grantPublicRead = async (resourceUri: string, token: string): Promise<void> => {
   try {
     const headResponse = await fetch(resourceUri, { method: 'HEAD', headers: { Authorization: `Bearer ${token}` } });
