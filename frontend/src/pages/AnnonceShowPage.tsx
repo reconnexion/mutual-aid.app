@@ -34,9 +34,10 @@ const AnnonceShowPage = () => {
   });
   const { data: author } = useActorProfile(annonce?.['dc:creator']);
   const { replies, isLoading: repliesLoading, send } = useComments(annonce || ({} as AnnonceRecord), kind!);
-  const { items: announcers, isSuccess: announcersLoaded } = useActivityCollection<string>(annonce?.['apods:announcers']);
   const mine = !!annonce && annonce['dc:creator'] === identity?.id;
-  const canShare = mine || (announcersLoaded && !!identity && announcers.includes(identity.id));
+  // Those allowed to re-share can read `apods:announces` but not `apods:announcers`
+  const { isSuccess: announcesReadable } = useActivityCollection<string>(mine ? undefined : annonce?.['apods:announces']);
+  const canShare = mine || announcesReadable;
 
   if (query.isLoading) return <Spin style={{ margin: 48 }} />;
   if (!annonce) return <Result status="404" title={translate('show.not_found')} extra={<Link to="/annonces">{translate('show.back')}</Link>} />;

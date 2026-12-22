@@ -171,7 +171,7 @@ const AnnonceComposer = ({ open, mode, kind: initialKind, annonce, initialTitle,
   const isCreator = mode === 'create' || creatorUri === identity?.id;
 
   const { items: alreadyShared } = useActivityCollection<string>(mode !== 'create' ? annonce?.['apods:announces'] : undefined);
-  const { items: alreadyAnnouncers } = useActivityCollection<string>(mode !== 'create' ? annonce?.['apods:announcers'] : undefined);
+  const { items: alreadyAnnouncers } = useActivityCollection<string>(mode !== 'create' && isCreator ? annonce?.['apods:announcers'] : undefined);
   const { result: locations } = useList<LocationRecord>({ resource: 'location', pagination: { mode: 'off' } });
 
   // Populate present invitations: anyone already in `apods:announces`/`apods:announcers` is readonly.
