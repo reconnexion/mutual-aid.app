@@ -1,6 +1,9 @@
 {
   "$schema": "./node_modules/@activitypods/app-manifest/schema.json",
-  "name": "L'Entraide",
+  "name": {
+    "fr": "L'Entraide",
+    "en": "Mutual Aid"
+  },
   "description": {
     "fr": "Petites annonces d'entraide entre voisins, partagées en confiance",
     "en": "Classified ads to support each other within a trusted network"
