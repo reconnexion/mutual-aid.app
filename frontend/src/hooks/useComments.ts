@@ -39,7 +39,9 @@ const useComments = (annonce: AnnonceRecord, kind: AnnonceKind) => {
       if (arrived) matched.add(arrived.id);
       return !arrived;
     });
-    return [...serverReplies, ...stillPending];
+    // `as:replies` is an unordered collection
+    const sorted = [...serverReplies].sort((a, b) => (a['dc:created'] || '').localeCompare(b['dc:created'] || ''));
+    return [...sorted, ...stillPending];
   }, [serverReplies, pending]);
 
   /** Resolves to `false` if the comment couldn't be posted (it is then removed from the list). */
